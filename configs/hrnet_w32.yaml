@@ -1,0 +1,5 @@
+dataset_root: ../data/perio_KPT
+output_root: ../outputs/hrnet_w32
+segmentation_weights: ../weights/best.pt
+model:
+  variant: w32

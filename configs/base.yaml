@@ -1,0 +1,30 @@
+dataset_root: ../data/perio_KPT
+output_root: ../outputs
+segmentation_weights: ../weights/best.pt
+crop:
+  input_size: 512
+  heatmap_size: 128
+  horizontal_margin: 0.35
+  coronal_margin: 0.25
+  apical_margin: 0.35
+  heatmap_sigma: 2.0
+  percentile_low: 1.0
+  percentile_high: 99.0
+  normalization_mean: 0.5
+  normalization_std: 0.25
+model:
+  variant: w32
+  num_keypoints: 7
+  pretrained: true
+  freeze_batch_norm: true
+train:
+  epochs: 150
+  batch_size: 4
+  gradient_accumulation: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  seed: 21
+  amp: true
+eval:
+  prck_threshold: 0.05
+  include_failures: true

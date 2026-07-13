@@ -1,0 +1,8 @@
+dataset_root: ../data/perio_KPT
+output_root: ../outputs/hrnet_w48
+segmentation_weights: ../weights/best.pt
+model:
+  variant: w48
+train:
+  batch_size: 2
+  gradient_accumulation: 8
